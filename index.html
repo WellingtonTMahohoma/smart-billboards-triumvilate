@@ -4,85 +4,356 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#0c1010">
-	<title>Billboard — Make your mark</title>
+	<title>Triumvilate Smart-Billboards</title>
 	<style>
 		:root{--bg:#0c1010;--panel:#151a19;--line:#28302d;--muted:#9ba5a0;--white:#f5f7f4;--lime:#d5fa69;--radius:20px}
-		*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-		button,input,select{font:inherit}button{cursor:pointer} .app{max-width:480px;margin:auto;padding:20px 20px 112px}
-		header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 25px}.brand{display:flex;gap:10px;align-items:center;font-weight:750;letter-spacing:-.04em;font-size:19px}.logo{width:32px;height:32px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:#111;font-size:19px;font-weight:900}.avatar{width:36px;height:36px;border-radius:50%;background:#29312e;display:grid;place-items:center;color:var(--lime);font-weight:700}
-		.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);font-weight:750}.intro h1{font-size:32px;line-height:1.08;letter-spacing:-.055em;margin:8px 0}.intro p{color:var(--muted);margin:0 0 24px;font-size:14px}
-		.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-title h2{font-size:16px;letter-spacing:-.025em;margin:0}.step{color:var(--muted);font-size:12px}
-		.preview{border:1px solid #35403a;background:linear-gradient(145deg,#222b26,#101513);padding:12px;border-radius:var(--radius);box-shadow:0 18px 45px #0005}.scene{height:178px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(180deg,#657b7a 0%,#a7a78a 50%,#3a4640 51%,#26302d 100%);display:flex;align-items:center;justify-content:center}.scene:before{content:"";position:absolute;bottom:0;left:-5%;width:110%;height:34px;background:#1b211e;clip-path:polygon(0 40%,20% 12%,43% 45%,65% 0,100% 38%,100% 100%,0 100%)}.billboard{position:relative;width:76%;height:104px;background:#eee7d8;border:6px solid #252927;box-shadow:0 8px 0 #111;display:flex;align-items:center;justify-content:center;text-align:center;color:#14221b;overflow:hidden}.billboard:after{content:"";position:absolute;bottom:-80px;width:14px;height:80px;background:#252927}.art-copy{font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.07em;font-size:21px;padding:8px}.art-copy span{display:block;color:#31735d;font-size:12px;letter-spacing:.08em;margin-top:8px}.size-label{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}.preview-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#76e59a;margin-right:6px;box-shadow:0 0 10px #76e59a}.metadata{color:var(--muted)}
-		.upload-box{border:1px dashed #46514b;border-radius:16px;padding:17px;background:#111614;display:flex;gap:13px;align-items:center}.upload-icon{height:42px;width:42px;background:#222b26;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:20px;flex:none}.upload-box strong{font-size:13px;display:block}.upload-box small{color:var(--muted);font-size:11px}.upload-actions{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end}.text-button{border:0;background:none;color:var(--lime);font-weight:700;font-size:12px;padding:0}.ai-button{border:1px solid #3b473f;background:#202722;color:#e8f4dc;padding:8px 10px;border-radius:9px;font-size:11px;font-weight:650;white-space:nowrap}input[type=file]{display:none}
-		.field-label{display:block;font-size:12px;color:#c3cbc6;margin:0 0 9px}.durations{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.duration{border:1px solid var(--line);border-radius:13px;padding:11px 8px;background:#121715;color:var(--white);text-align:left}.duration.active{border-color:var(--lime);background:#222a19}.duration b{display:block;font-size:13px}.duration span{font-size:10px;color:var(--muted)}
-		.location{margin-top:13px;background:#151a19;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;align-items:center}.location strong{font-size:12px;display:block}.location span{font-size:10px;color:var(--muted)}.location .pin{font-size:17px;margin-right:9px}.location-info{display:flex;align-items:center}.chevron{color:var(--muted)}
-		.price-card{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#151a19}.price-row{display:flex;justify-content:space-between;align-items:center}.price-row span{color:var(--muted);font-size:12px}.price{font-size:23px;font-weight:800;letter-spacing:-.04em}.price small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}.note{font-size:10px;color:var(--muted);margin-top:9px}
-		.bottom-bar{position:fixed;bottom:0;left:0;right:0;padding:13px 20px calc(13px + env(safe-area-inset-bottom));background:#0c1010ed;border-top:1px solid #222927;backdrop-filter:blur(16px);z-index:5}.bottom-inner{max-width:440px;margin:auto;display:flex;align-items:center;gap:13px}.total-label{color:var(--muted);font-size:10px}.total{font-weight:800;font-size:17px;white-space:nowrap}.primary{border:0;border-radius:13px;background:var(--lime);color:#14190c;font-weight:800;padding:14px 18px;flex:1;font-size:14px}.primary:active{transform:scale(.98)}
-		.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,12px);background:#e5f6c2;color:#18220e;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:8;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.success{margin-top:13px;padding:13px;border:1px solid #46613a;border-radius:13px;background:#1b2618;color:#dff5c6;font-size:12px;display:none}.success.visible{display:block}.success strong{display:block;margin-bottom:3px}
-		@media(min-width:700px){body{padding:22px 0}.app{border:1px solid #222927;border-radius:28px;background:#0e1211;min-height:calc(100vh - 44px);padding:22px 24px 110px}.bottom-bar{bottom:22px}.bottom-inner{max-width:432px}}
+		*{box-sizing:border-box}
+		body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+		button,input,select{font:inherit}
+		button{cursor:pointer}
+		[hidden]{display:none!important}
+		.app{max-width:1080px;margin:auto;padding:20px 24px 110px}
+		header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 25px}
+		.brand{display:flex;gap:10px;align-items:center;font-weight:750;letter-spacing:-.04em;font-size:19px}
+		.logo{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#111;font-size:20px;font-weight:900}
+		.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);font-weight:750}
+		.welcome{max-width:710px;padding:clamp(38px,9vw,100px) 0}
+		.welcome h1{font-size:clamp(44px,8vw,82px);line-height:.98;letter-spacing:-.065em;margin:15px 0 20px;max-width:680px}
+		.welcome p{font-size:17px;color:var(--muted);max-width:570px;margin:0 0 30px}
+		.button-row{display:flex;gap:12px;flex-wrap:wrap}
+		.primary,.secondary{border-radius:13px;font-weight:800;padding:14px 20px;font-size:14px}
+		.primary{border:0;background:var(--lime);color:#14190c}
+		.secondary{border:1px solid #46514b;background:#171d1a;color:var(--white)}
+		.primary:disabled{opacity:.55;cursor:not-allowed}
+		.guest-link{display:inline-block;margin-top:20px;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+		.welcome-note{margin-top:62px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#111614;color:#cbd2cd;max-width:660px}
+		.welcome-note strong{color:var(--white)}
+		.builder-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:38px;align-items:start}
+		.preview-column{position:sticky;top:18px}
+		.section-title{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px}
+		.section-title h2{font-size:16px;letter-spacing:-.025em;margin:0}
+		.step-count{color:var(--muted);font-size:12px}
+		.preview{border:1px solid #35403a;background:linear-gradient(145deg,#222b26,#101513);padding:14px;border-radius:var(--radius);box-shadow:0 18px 45px #0005}
+		.scene{height:clamp(360px,62vh,600px);min-height:360px;border-radius:13px;position:relative;overflow:hidden;background:linear-gradient(180deg,#657b7a 0%,#a7a78a 50%,#3a4640 51%,#26302d 100%);display:flex;align-items:center;justify-content:center}
+		.scene:before{content:"";position:absolute;bottom:0;left:-5%;width:110%;height:34px;background:#1b211e;clip-path:polygon(0 40%,20% 12%,43% 45%,65% 0,100% 38%,100% 100%,0 100%)}
+		.billboard{position:relative;width:min(60%,240px);height:min(75%,410px);min-height:250px;aspect-ratio:2/3;background:#eee7d8;border:7px solid #252927;box-shadow:0 8px 0 #111;display:flex;align-items:center;justify-content:center;text-align:center;color:#14221b;overflow:hidden}
+		.billboard:after{content:"";position:absolute;z-index:0;bottom:-80px;width:14px;height:80px;background:#252927}
+		.art-copy{position:relative;z-index:1;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.07em;font-size:clamp(21px,3vw,34px);padding:12px;overflow-wrap:anywhere}
+		.art-copy span{display:block;color:#31735d;font-size:.48em;letter-spacing:.08em;margin-top:12px}
+		.size-label{text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
+		.preview-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px}
+		.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#76e59a;margin-right:6px;box-shadow:0 0 10px #76e59a}
+		.metadata{color:var(--muted);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+		.preview-hint{margin:12px 2px 0;color:var(--muted);font-size:12px}
+		.builder-content{min-width:0}
+		.progress{display:flex;gap:7px;margin:10px 0 27px}
+		.progress span{height:4px;flex:1;background:#29302d;border-radius:5px}
+		.progress span.active{background:var(--lime)}
+		.step-panel h1{font-size:clamp(27px,4vw,36px);line-height:1.08;letter-spacing:-.05em;margin:0 0 8px}
+		.step-description{color:var(--muted);font-size:13px;margin:0 0 24px}
+		.upload-box{border:1px dashed #46514b;border-radius:16px;padding:17px;background:#111614;display:flex;gap:13px;align-items:center}
+		.upload-icon{height:42px;width:42px;background:#222b26;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:20px;flex:none}
+		.upload-box strong{font-size:13px;display:block}
+		.upload-box small{color:var(--muted);font-size:11px}
+		.upload-actions{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+		.text-button{border:0;background:none;color:var(--lime);font-weight:700;font-size:12px;padding:0}
+		.ai-button{border:1px solid #3b473f;background:#202722;color:#e8f4dc;padding:8px 10px;border-radius:9px;font-size:11px;font-weight:650;white-space:nowrap}
+		input[type=file]{display:none}
+		.field-label{display:block;font-size:12px;color:#c3cbc6;margin:22px 0 9px}
+		.text-input,.select-input{width:100%;border:1px solid var(--line);border-radius:12px;background:#121715;color:var(--white);padding:13px}
+		.text-input::placeholder{color:#69736d}
+		.durations{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+		.duration{border:1px solid var(--line);border-radius:13px;padding:11px 8px;background:#121715;color:var(--white);text-align:left}
+		.duration.active{border-color:var(--lime);background:#222a19}
+		.duration b{display:block;font-size:13px}
+		.duration span{font-size:10px;color:var(--muted)}
+		.location-options{display:grid;gap:9px}
+		.location-option{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#151a19;color:var(--white);text-align:left}
+		.location-option.active{border-color:var(--lime);background:#222a19}
+		.location-option strong{font-size:12px;display:block}
+		.location-option span{font-size:10px;color:var(--muted)}
+		.price-card{padding:16px;border:1px solid var(--line);border-radius:16px;background:#151a19;margin:15px 0}
+		.price-row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+		.price-row span,.summary-label{color:var(--muted);font-size:12px}
+		.price{font-size:23px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+		.price small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+		.note{font-size:10px;color:var(--muted);margin-top:9px}
+		.review-list{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+		.review-row{display:flex;justify-content:space-between;gap:15px;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}
+		.review-row:last-child{border-bottom:0}
+		.review-row span:last-child{text-align:right;color:#c6cec8}
+		.success{margin-top:13px;padding:14px;border:1px solid #46613a;border-radius:13px;background:#1b2618;color:#dff5c6;font-size:12px}
+		.success strong{display:block;margin-bottom:3px}
+		.bottom-bar{position:fixed;bottom:0;left:0;right:0;padding:13px 20px calc(13px + env(safe-area-inset-bottom));background:#0c1010ed;border-top:1px solid #222927;backdrop-filter:blur(16px);z-index:5}
+		.bottom-inner{max-width:1032px;margin:auto;display:flex;align-items:center;gap:13px}
+		.bottom-actions{margin-left:auto;display:flex;gap:9px}
+		.bottom-actions button{min-width:120px}
+		.total-label{color:var(--muted);font-size:10px}
+		.total{font-weight:800;font-size:17px;white-space:nowrap}
+		.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,12px);background:#e5f6c2;color:#18220e;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:8;max-width:calc(100vw - 32px);text-align:center}
+		.toast.show{opacity:1;transform:translate(-50%,0)}
+		.modal-backdrop{position:fixed;inset:0;background:#000a;z-index:10;display:grid;place-items:center;padding:20px}
+		.modal{width:min(100%,420px);border:1px solid #35403a;border-radius:20px;padding:24px;background:#151a19;box-shadow:0 20px 70px #0009}
+		.modal-top{display:flex;justify-content:space-between;align-items:center}
+		.modal h2{margin:0;font-size:22px}
+		.close-button{border:0;background:transparent;color:var(--muted);font-size:24px}
+		.modal .field-label{margin-top:15px}
+		.modal-note{font-size:11px;color:var(--muted);margin:14px 0 0}
+		@media(max-width:720px){
+			.app{padding:14px 16px 140px}
+			.builder-layout{display:flex;flex-direction:column;gap:22px}
+			.preview-column{position:sticky;top:0;z-index:4;width:100%;padding:0 0 9px;background:linear-gradient(var(--bg) 84%,transparent)}
+			.preview-column .section-title{margin:0 0 8px}
+			.preview{padding:9px;border-radius:16px}
+			.scene{height:220px;min-height:220px}
+			.billboard{height:180px;width:120px;min-height:0;border-width:5px}
+			.art-copy{font-size:21px}
+			.preview-hint{display:none}
+			.builder-content{width:100%}
+			.welcome{padding:50px 0 35px}
+			.welcome-note{margin-top:44px}
+			.bottom-bar{padding-left:12px;padding-right:12px}
+			.bottom-inner{gap:9px}
+			.bottom-actions button{min-width:0;padding:13px 12px}
+		}
+		@media(max-width:390px){
+			.bottom-inner{flex-wrap:wrap}
+			.bottom-actions{width:100%}
+			.bottom-actions button{flex:1}
+		}
 	</style>
 </head>
 <body>
 	<main class="app">
-		<header><div class="brand"><div class="logo">B</div>billboard</div><div class="avatar" aria-label="Account">A</div></header>
-		<section class="intro"><div class="eyebrow">Your idea, out in the world</div><h1>Make a big<br>impression.</h1><p>Book a billboard in minutes. Your city is your canvas.</p></section>
+		<header>
+			<div class="brand"><div class="logo">T</div><span>Triumvilate Smart-Billboards</span></div>
+		</header>
 
-		<div class="section-title"><h2>Your billboard preview</h2><span class="step">01 / 03</span></div>
-		<section class="preview" aria-label="Billboard preview">
-			<div class="scene"><div class="billboard"><div class="art-copy" id="artCopy">YOUR<br>IDEA HERE<span>MAKE IT MATTER</span></div></div></div>
-			<div class="size-label">Billboard dimensions · 1920 × 640 mm</div>
-			<div class="preview-meta"><span><i class="live-dot"></i>Live preview</span><span class="metadata" id="fileName">Sample design</span></div>
-		</section>
-
-		<div class="section-title"><h2>Add your design</h2><span class="step">Upload or create</span></div>
-		<section class="upload-box">
-			<div class="upload-icon">↥</div>
-			<div><strong>Bring your own design</strong><small>JPG, PNG or PDF · Max 20 MB</small></div>
-			<div class="upload-actions"><button class="text-button" id="uploadBtn">Upload</button><button class="ai-button" id="aiBtn">✦ Generate with AI</button></div>
-			<input type="file" id="fileInput" accept="image/*,.pdf">
-		</section>
-
-		<div class="section-title"><h2>Choose your duration</h2><span class="step">02 / 03</span></div>
-		<section>
-			<span class="field-label">How long should your ad run?</span>
-			<div class="durations" role="group" aria-label="Display duration">
-				<button class="duration active" data-days="7" data-price="149"><b>7 days</b><span>One week</span></button>
-				<button class="duration" data-days="14" data-price="269"><b>14 days</b><span>Save 10%</span></button>
-				<button class="duration" data-days="30" data-price="499"><b>30 days</b><span>Best value</span></button>
+		<section class="welcome" id="welcomeScreen">
+			<div class="eyebrow">Make your message impossible to miss</div>
+			<h1>Your next big idea belongs out in the world.</h1>
+			<p>Triumvilate Smart-Billboards helps you bring your brand to life with bold, high-visibility digital billboard campaigns. Create your design, choose where and how long it runs, and preview it along the way.</p>
+			<div class="button-row">
+				<button class="primary" type="button" data-auth="login">Log in</button>
+				<button class="secondary" type="button" data-auth="signup">Sign up</button>
 			</div>
-			<div class="location"><div class="location-info"><span class="pin">⌖</span><div><strong>Downtown · Central District</strong><span>High visibility · 42k daily views</span></div></div><span class="chevron">›</span></div>
+			<a class="guest-link" href="#" id="guestLink">Continue without signing up →</a>
+			<div class="welcome-note"><strong>Simple, step-by-step campaign setup.</strong><br>Choose a portrait billboard, upload your artwork or start with a text concept, then review your campaign details before sending your request.</div>
 		</section>
 
-		<div class="section-title"><h2>Your campaign</h2><span class="step">03 / 03</span></div>
-		<section class="price-card"><div class="price-row"><div><span id="durationLabel">7-day display</span><div class="note">Includes setup and digital placement</div></div><div class="price" id="priceDisplay">$149<small> USD</small></div></div></section>
-		<div class="success" id="successMessage"><strong>🎉 Your campaign is booked!</strong>Your design is queued for display. Preview remains available above.</div>
+		<section id="builderScreen" hidden>
+			<div class="builder-layout">
+				<aside class="preview-column">
+					<div class="section-title"><h2>Your billboard preview</h2><span class="step-count">Portrait · 640 × 1920 mm</span></div>
+					<div class="preview" aria-label="Persistent portrait billboard preview">
+						<div class="scene"><div class="billboard" id="billboard"><div class="art-copy" id="artCopy">YOUR<br>IDEA HERE<span>MAKE IT MATTER</span></div></div></div>
+						<div class="size-label">Portrait dimensions · 640 × 1920 mm</div>
+						<div class="preview-meta"><span><i class="live-dot"></i>Live preview</span><span class="metadata" id="fileName">Sample design</span></div>
+					</div>
+					<p class="preview-hint">Your preview stays here as you move through each step.</p>
+				</aside>
+
+				<div class="builder-content">
+					<div class="progress" aria-label="Campaign setup progress"><span class="active"></span><span></span><span></span></div>
+
+					<section class="step-panel" data-step-panel="0">
+						<div class="eyebrow">Step 1 of 3</div>
+						<h1>Create your design</h1>
+						<p class="step-description">Upload existing artwork or create a quick text concept. Your preview updates as you go.</p>
+						<div class="upload-box">
+							<div class="upload-icon">↥</div>
+							<div><strong>Bring your own design</strong><small>JPG, PNG or PDF · Max 20 MB</small></div>
+							<div class="upload-actions"><button class="text-button" id="uploadBtn" type="button">Upload</button><button class="ai-button" id="aiBtn" type="button">✦ Create text concept</button></div>
+							<input type="file" id="fileInput" accept="image/*,.pdf">
+						</div>
+						<label class="field-label" for="campaignName">Campaign name</label>
+						<input class="text-input" id="campaignName" type="text" placeholder="e.g. Summer launch">
+						<label class="field-label" for="brandMessage">Message on billboard</label>
+						<input class="text-input" id="brandMessage" type="text" maxlength="60" placeholder="Add a short headline">
+					</section>
+
+					<section class="step-panel" data-step-panel="1" hidden>
+						<div class="eyebrow">Step 2 of 3</div>
+						<h1>Choose your placement</h1>
+						<p class="step-description">Select a location and how long you want your campaign to run.</p>
+						<span class="field-label">Billboard location</span>
+						<div class="location-options" role="group" aria-label="Billboard location">
+							<button class="location-option active" type="button" data-location="Downtown · Central District" data-views="42k daily views"><strong>Downtown · Central District</strong><span>High visibility · 42k daily views</span></button>
+							<button class="location-option" type="button" data-location="Riverside · Market Avenue" data-views="28k daily views"><strong>Riverside · Market Avenue</strong><span>Shopping and dining · 28k daily views</span></button>
+							<button class="location-option" type="button" data-location="Northside · Transit Hub" data-views="35k daily views"><strong>Northside · Transit Hub</strong><span>Commuter reach · 35k daily views</span></button>
+						</div>
+						<span class="field-label">Campaign duration</span>
+						<div class="durations" role="group" aria-label="Display duration">
+							<button class="duration active" type="button" data-days="7" data-price="149"><b>7 days</b><span>One week</span></button>
+							<button class="duration" type="button" data-days="14" data-price="269"><b>14 days</b><span>Save 10%</span></button>
+							<button class="duration" type="button" data-days="30" data-price="499"><b>30 days</b><span>Best value</span></button>
+						</div>
+					</section>
+
+					<section class="step-panel" data-step-panel="2" hidden>
+						<div class="eyebrow">Step 3 of 3</div>
+						<h1>Review your campaign</h1>
+						<p class="step-description">Check your details before sending the campaign request.</p>
+						<div class="review-list">
+							<div class="review-row"><span>Campaign</span><span id="reviewName">New campaign</span></div>
+							<div class="review-row"><span>Billboard message</span><span id="reviewMessage">Your idea here</span></div>
+							<div class="review-row"><span>Location</span><span id="reviewLocation">Downtown · Central District</span></div>
+							<div class="review-row"><span>Duration</span><span id="reviewDuration">7 days</span></div>
+						</div>
+						<div class="price-card"><div class="price-row"><div><span id="durationLabel">7-day display</span><div class="note">Estimated campaign price · final confirmation required</div></div><div class="price" id="priceDisplay">$149<small> USD</small></div></div></div>
+						<div class="success" id="successMessage" hidden><strong>Request received!</strong>Your campaign details are ready for the Triumvilate team. We’ll be in touch to confirm availability and pricing.</div>
+					</section>
+					<div class="toast" id="toast" role="status" aria-live="polite"></div>
+				</div>
+			</div>
+		</section>
 	</main>
-	<div class="bottom-bar"><div class="bottom-inner"><div><div class="total-label">TOTAL · USD</div><div class="total" id="totalPrice">$149</div></div><button class="primary" id="bookBtn">Continue to purchase&nbsp; →</button></div></div>
-	<div class="toast" id="toast" role="status"></div>
+
+	<div class="bottom-bar" id="bottomBar" hidden>
+		<div class="bottom-inner">
+			<div><div class="total-label">ESTIMATED TOTAL · USD</div><div class="total" id="totalPrice">$149</div></div>
+			<div class="bottom-actions">
+				<button class="secondary" id="backBtn" type="button">← Back</button>
+				<button class="primary" id="nextBtn" type="button">Continue →</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal-backdrop" id="authModal" hidden>
+		<section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+			<div class="modal-top"><h2 id="authTitle">Log in</h2><button class="close-button" id="closeModal" type="button" aria-label="Close">×</button></div>
+			<form id="authForm">
+				<div id="nameField" hidden><label class="field-label" for="authName">Name</label><input class="text-input" id="authName" type="text" autocomplete="name" placeholder="Your name"></div>
+				<label class="field-label" for="authEmail">Email</label><input class="text-input" id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+				<label class="field-label" for="authPassword">Password</label><input class="text-input" id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+				<button class="primary" style="width:100%;margin-top:18px" type="submit" id="authSubmit">Log in</button>
+			</form>
+			<p class="modal-note">Account access is a demo in this prototype; no account will be created or authenticated.</p>
+		</section>
+	</div>
+
 	<script>
-		const fileInput=document.getElementById('fileInput');
+		const welcomeScreen=document.getElementById('welcomeScreen');
+		const builderScreen=document.getElementById('builderScreen');
+		const bottomBar=document.getElementById('bottomBar');
 		const toast=document.getElementById('toast');
+		const fileInput=document.getElementById('fileInput');
+		const panels=Array.from(document.querySelectorAll('[data-step-panel]'));
+		const progressItems=Array.from(document.querySelectorAll('.progress span'));
+		let currentStep=0;
 		let activeUrl=null;
-		function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
+		let selectedDays='7';
+		let selectedPrice='149';
+		let selectedLocation='Downtown · Central District';
+		let authMode='login';
+
+		function showToast(message){
+			toast.textContent=message;
+			toast.classList.add('show');
+			window.setTimeout(()=>toast.classList.remove('show'),2600);
+		}
+		function enterBuilder(){
+			welcomeScreen.hidden=true;
+			builderScreen.hidden=false;
+			bottomBar.hidden=false;
+			setStep(0);
+		}
+		function setStep(step){
+			currentStep=step;
+			panels.forEach((panel,index)=>panel.hidden=index!==step);
+			progressItems.forEach((item,index)=>item.classList.toggle('active',index<=step));
+			document.getElementById('backBtn').hidden=step===0;
+			const nextBtn=document.getElementById('nextBtn');
+			nextBtn.textContent=step===2?'Send campaign request':'Continue →';
+			nextBtn.disabled=document.getElementById('successMessage').hidden===false;
+			document.querySelector('.bottom-inner > div:first-child').hidden=step===0;
+			if(step===2)updateReview();
+			window.scrollTo({top:0,behavior:'smooth'});
+		}
+		function updateReview(){
+			document.getElementById('reviewName').textContent=document.getElementById('campaignName').value.trim()||'New campaign';
+			document.getElementById('reviewMessage').textContent=document.getElementById('brandMessage').value.trim()||'Your idea here';
+			document.getElementById('reviewLocation').textContent=selectedLocation;
+			document.getElementById('reviewDuration').textContent=`${selectedDays} days`;
+		}
+		function updateArtwork(message){
+			const copy=document.getElementById('artCopy');
+			const clean=message.trim();
+			copy.innerHTML='';
+			copy.append(document.createTextNode(clean||'YOUR IDEA HERE'));
+			const subline=document.createElement('span');
+			subline.textContent='MAKE IT MATTER';
+			copy.append(subline);
+			copy.style.display='block';
+			document.getElementById('billboard').style.backgroundImage='';
+			document.getElementById('fileName').textContent=clean?'Text concept preview':'Sample design';
+		}
+
+		document.getElementById('guestLink').addEventListener('click',event=>{event.preventDefault();enterBuilder()});
+		document.querySelectorAll('[data-auth]').forEach(button=>button.addEventListener('click',()=>{
+			authMode=button.dataset.auth;
+			const isSignup=authMode==='signup';
+			document.getElementById('authTitle').textContent=isSignup?'Create an account':'Log in';
+			document.getElementById('authSubmit').textContent=isSignup?'Sign up':'Log in';
+			document.getElementById('nameField').hidden=!isSignup;
+			document.getElementById('authPassword').autocomplete=isSignup?'new-password':'current-password';
+			document.getElementById('authModal').hidden=false;
+			document.getElementById(isSignup?'authName':'authEmail').focus();
+		}));
+		document.getElementById('closeModal').addEventListener('click',()=>{document.getElementById('authModal').hidden=true});
+		document.getElementById('authModal').addEventListener('click',event=>{if(event.target.id==='authModal')event.currentTarget.hidden=true});
+		document.getElementById('authForm').addEventListener('submit',event=>{
+			event.preventDefault();
+			document.getElementById('authModal').hidden=true;
+			showToast('Demo only — no account was created. Continue as a guest to build a campaign.');
+		});
 		document.getElementById('uploadBtn').addEventListener('click',()=>fileInput.click());
 		fileInput.addEventListener('change',()=>{
-			const file=fileInput.files&&fileInput.files[0];if(!file)return;
+			const file=fileInput.files&&fileInput.files[0];
+			if(!file)return;
 			document.getElementById('fileName').textContent=file.name;
 			if(file.type.startsWith('image/')){
-				if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl=URL.createObjectURL(file);
-				const board=document.querySelector('.billboard');board.style.backgroundImage=`url("${activeUrl}")`;board.style.backgroundSize='cover';board.style.backgroundPosition='center';document.getElementById('artCopy').style.display='none';
-			}else showToast('PDF selected — ready for your campaign');
+				if(activeUrl)URL.revokeObjectURL(activeUrl);
+				activeUrl=URL.createObjectURL(file);
+				const board=document.getElementById('billboard');
+				board.style.backgroundImage=`url("${activeUrl}")`;
+				board.style.backgroundSize='cover';
+				board.style.backgroundPosition='center';
+				document.getElementById('artCopy').style.display='none';
+			}else{
+				document.getElementById('fileName').textContent=`${file.name} · PDF`;
+				showToast('PDF selected — it will be included with your campaign request.');
+			}
 		});
 		document.getElementById('aiBtn').addEventListener('click',()=>{
-			const concept=prompt('Describe your billboard idea (e.g. a summer coffee launch):');if(!concept)return;
-			const words=concept.trim().split(/\s+/).slice(0,4).join(' ');const copy=document.getElementById('artCopy');copy.innerHTML=`${words.replace(/[&<>"']/g,'')}<span>MADE TO BE SEEN</span>`;copy.style.display='block';document.querySelector('.billboard').style.backgroundImage='';document.getElementById('fileName').textContent='AI concept preview';showToast('AI concept preview created');
+			const concept=window.prompt('Enter a short billboard headline:');
+			if(concept&&concept.trim()){
+				document.getElementById('brandMessage').value=concept.trim();
+				updateArtwork(concept);
+			}
 		});
+		document.getElementById('brandMessage').addEventListener('input',event=>updateArtwork(event.target.value));
 		document.querySelectorAll('.duration').forEach(button=>button.addEventListener('click',()=>{
-			document.querySelectorAll('.duration').forEach(item=>item.classList.remove('active'));button.classList.add('active');
-			const days=button.dataset.days,price=button.dataset.price;document.getElementById('durationLabel').textContent=`${days}-day display`;document.getElementById('priceDisplay').innerHTML=`$${price}<small> USD</small>`;document.getElementById('totalPrice').textContent=`$${price}`;
+			document.querySelectorAll('.duration').forEach(item=>item.classList.remove('active'));
+			button.classList.add('active');
+			selectedDays=button.dataset.days;
+			selectedPrice=button.dataset.price;
+			document.getElementById('durationLabel').textContent=`${selectedDays}-day display`;
+			document.getElementById('priceDisplay').innerHTML=`$${selectedPrice}<small> USD</small>`;
+			document.getElementById('totalPrice').textContent=`$${selectedPrice}`;
 		}));
-		document.getElementById('bookBtn').addEventListener('click',()=>{
-			const booked=document.getElementById('successMessage');booked.classList.add('visible');document.getElementById('bookBtn').textContent='Campaign booked ✓';document.getElementById('bookBtn').disabled=true;showToast('Purchase confirmed — your ad is in the queue');booked.scrollIntoView({behavior:'smooth',block:'center'});
+		document.querySelectorAll('.location-option').forEach(button=>button.addEventListener('click',()=>{
+			document.querySelectorAll('.location-option').forEach(item=>item.classList.remove('active'));
+			button.classList.add('active');
+			selectedLocation=button.dataset.location;
+		}));
+		document.getElementById('backBtn').addEventListener('click',()=>{if(currentStep>0)setStep(currentStep-1)});
+		document.getElementById('nextBtn').addEventListener('click',()=>{
+			if(currentStep<2){setStep(currentStep+1);return}
+			document.getElementById('successMessage').hidden=false;
+			document.getElementById('nextBtn').disabled=true;
+			document.getElementById('nextBtn').textContent='Request sent ✓';
+			showToast('Campaign request sent');
 		});
 	</script>
 </body>
