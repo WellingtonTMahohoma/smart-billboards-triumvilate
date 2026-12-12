@@ -51,7 +51,10 @@
 		.progress span.active{background:var(--lime)}
 		.step-panel h1{font-size:clamp(27px,4vw,36px);line-height:1.08;letter-spacing:-.05em;margin:0 0 8px}
 		.step-description{color:var(--muted);font-size:13px;margin:0 0 24px}
-		.upload-box{border:1px dashed #46514b;border-radius:16px;padding:17px;background:#111614;display:flex;gap:13px;align-items:center}
+		.upload-box{border:1px dashed #46514b;border-radius:16px;padding:17px;background:#111614;display:flex;gap:13px;align-items:center;cursor:pointer}
+		.upload-box:hover{border-color:var(--lime);background:#151c17}
+		.upload-pick{display:flex;flex:1;min-width:0;gap:13px;align-items:center;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+		.upload-pick:focus-visible{outline:2px solid var(--lime);outline-offset:5px;border-radius:8px}
 		.upload-icon{height:42px;width:42px;background:#222b26;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:20px;flex:none}
 		.upload-box strong{font-size:13px;display:block}
 		.upload-box small{color:var(--muted);font-size:11px}
@@ -161,8 +164,10 @@
 						<h1>Create your design</h1>
 						<p class="step-description">Upload existing artwork or create a quick text concept. Your preview updates as you go.</p>
 						<div class="upload-box">
-							<div class="upload-icon">↥</div>
-							<div><strong>Bring your own design</strong><small>JPG, PNG or PDF · Max 20 MB</small></div>
+							<button class="upload-pick" id="uploadBox" type="button" aria-label="Choose a design file to upload" aria-controls="fileInput">
+								<div class="upload-icon">↥</div>
+								<div><strong>Bring your own design</strong><small>JPG, PNG or PDF · Max 20 MB</small></div>
+							</button>
 							<div class="upload-actions"><button class="text-button" id="uploadBtn" type="button">Upload</button><button class="ai-button" id="aiBtn" type="button">✦ Create text concept</button></div>
 							<input type="file" id="fileInput" accept="image/*,.pdf">
 						</div>
@@ -307,6 +312,7 @@
 			document.getElementById('authModal').hidden=true;
 			showToast('Demo only — no account was created. Continue as a guest to build a campaign.');
 		});
+		document.getElementById('uploadBox').addEventListener('click',()=>fileInput.click());
 		document.getElementById('uploadBtn').addEventListener('click',()=>fileInput.click());
 		fileInput.addEventListener('change',()=>{
 			const file=fileInput.files&&fileInput.files[0];
